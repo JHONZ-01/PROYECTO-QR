@@ -1,0 +1,14 @@
+{
+  "rewrites": [
+    { "source": "/instagram", "destination": "/QRklyv.html" },
+    { "source": "/facebook", "destination": "/QRface.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    }
+  ]
+}
