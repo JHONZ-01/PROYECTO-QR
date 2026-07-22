@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Síguenos en Facebook</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background:
+                radial-gradient(circle at top left, #5c7cfa 0%, transparent 40%),
+                radial-gradient(circle at bottom right, #4dabf7 0%, transparent 45%),
+                linear-gradient(135deg, #0f172a, #1e3a8a);
+
+            overflow: hidden;
+        }
+
+        body::before {
+
+            content: "";
+            position: absolute;
+            width: 700px;
+            height: 700px;
+            background: rgba(255, 255, 255, .05);
+            border-radius: 50%;
+            filter: blur(70px);
+            top: -250px;
+            left: -250px;
+
+        }
+
+        body::after {
+
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: rgba(255, 255, 255, .04);
+            border-radius: 50%;
+            filter: blur(60px);
+            bottom: -180px;
+            right: -180px;
+
+        }
+
+        .card {
+
+            width: 380px;
+            background: rgba(255, 255, 255, .12);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, .2);
+
+            border-radius: 28px;
+
+            padding: 35px;
+
+            text-align: center;
+
+            box-shadow:
+                0 25px 60px rgba(0, 0, 0, .35);
+
+            position: relative;
+            z-index: 2;
+
+        }
+
+        .logo {
+
+            width: 90px;
+            height: 90px;
+
+            margin: auto;
+
+            border-radius: 50%;
+
+            background: #1877F2;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 50px;
+            color: white;
+
+            margin-bottom: 20px;
+
+            box-shadow: 0 10px 25px rgba(24, 119, 242, .5);
+
+        }
+
+        h1 {
+
+            color: white;
+            font-size: 28px;
+            margin-bottom: 10px;
+
+        }
+
+        p {
+
+            color: #e9ecef;
+            line-height: 1.6;
+            margin-bottom: 25px;
+
+        }
+
+        .qr-box {
+
+            background: white;
+            padding: 18px;
+            border-radius: 20px;
+            display: inline-block;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+
+        }
+
+        #qrcode {
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+        }
+
+        .btn {
+
+            display: inline-block;
+
+            margin-top: 28px;
+
+            background: #1877F2;
+
+            color: white;
+
+            text-decoration: none;
+
+            padding: 14px 28px;
+
+            border-radius: 50px;
+
+            font-weight: 600;
+
+            transition: .3s;
+
+        }
+
+        .btn:hover {
+
+            transform: translateY(-4px);
+            box-shadow: 0 15px 25px rgba(24, 119, 242, .45);
+
+        }
+
+        .footer {
+
+            margin-top: 18px;
+            color: #dbe4ff;
+            font-size: 13px;
+
+        }
+
+        @media(max-width:450px) {
+
+            .card {
+
+                width: 92%;
+                padding: 28px;
+
+            }
+
+            h1 {
+
+                font-size: 24px;
+
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="card">
+
+        <div class="logo">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" width="40" height="40" fill="white">
+                <path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/>
+            </svg>
+        </div>
+
+        <h1>Síguenos en Facebook</h1>
+
+        <p>
+
+            Escanea el código QR y conoce todas nuestras novedades,
+            promociones y contenido exclusivo.
+
+        </p>
+
+        <div class="qr-box">
+
+            <div id="qrcode"></div>
+
+        </div>
+
+        <br>
+
+        <a class="btn" href="https://www.facebook.com/profile.php?id=61591741397622" target="_blank">
+
+            Abrir Facebook
+
+        </a>
+
+        <div class="footer">
+
+            ¡Gracias por formar parte de nuestra comunidad!
+
+        </div>
+
+    </div>
+
+    <script type="text/javascript" src="https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
+
+    <script>
+
+        const qrCode = new QRCodeStyling({
+            width: 220,
+            height: 220,
+            type: "svg",
+            data: "https://www.facebook.com/profile.php?id=61591741397622",
+            image: `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="%23ffffff"/><path fill="%231877F2" d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951z"/></svg>`,
+            dotsOptions: {
+                color: "#1877F2",
+                type: "extra-rounded"
+            },
+            backgroundOptions: {
+                color: "#ffffff",
+            },
+            imageOptions: {
+                crossOrigin: "anonymous",
+                margin: 5,
+                imageSize: 0.4,
+                hideBackgroundDots: true
+            },
+            cornersSquareOptions: {
+                type: "extra-rounded",
+                color: "#1877F2"
+            },
+            cornersDotOptions: {
+                type: "dot",
+                color: "#1877F2"
+            },
+            qrOptions: {
+                errorCorrectionLevel: "H"
+            }
+        });
+
+        qrCode.append(document.getElementById("qrcode"));
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klyv | Agencia de Marketing Digital</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(125, 0, 255, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(0, 255, 255, 0.1) 0%, transparent 40%),
+                linear-gradient(135deg, #090514, #120b24);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Stars Background */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .stars::before,
+        .stars::after {
+            content: "";
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: transparent;
+        }
+
+        .stars::before {
+            box-shadow:
+                10vw 20vh #fff, 25vw 15vh rgba(255, 255, 255, 0.4), 40vw 30vh #fff,
+                55vw 10vh rgba(255, 255, 255, 0.2), 70vw 25vh #fff, 85vw 40vh rgba(255, 255, 255, 0.6),
+                15vw 60vh #fff, 30vw 75vh rgba(255, 255, 255, 0.3), 50vw 65vh #fff,
+                65vw 85vh rgba(255, 255, 255, 0.5), 80vw 70vh #fff, 95vw 90vh rgba(255, 255, 255, 0.2);
+            animation: twinkle 4s infinite linear;
+        }
+
+        .stars::after {
+            box-shadow:
+                5vw 45vh rgba(255, 255, 255, 0.3), 20vw 55vh #fff, 35vw 45vh rgba(255, 255, 255, 0.5),
+                48vw 80vh #fff, 60vw 60vh rgba(255, 255, 255, 0.2), 75vw 90vh #fff,
+                90vw 50vh rgba(255, 255, 255, 0.4), 12vw 88vh #fff, 28vw 92vh rgba(255, 255, 255, 0.1),
+                42vw 95vh #fff, 58vw 72vh rgba(255, 255, 255, 0.6), 82vw 80vh #fff;
+            animation: twinkle 6s infinite linear;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Container Layout */
+        .main-container {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            width: 100%;
+            max-width: 1000px;
+            margin: auto;
+            padding: 30px;
+            z-index: 2;
+            position: relative;
+        }
+
+        /* Info Card Styling */
+        .info-card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 32px;
+            padding: 40px;
+            width: 500px;
+            height: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 40px 80px rgba(125, 0, 255, 0.15);
+        }
+
+        .brand-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+
+        .brand-logo-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .rocket-emoji {
+            font-size: 24px;
+        }
+
+        .brand-name {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 26px;
+            color: #ffffff;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, #ffffff, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-badge {
+            background: rgba(168, 85, 247, 0.15);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            color: #d8b4fe;
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .main-title {
+            color: white;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 34px;
+            line-height: 1.25;
+            margin-bottom: 15px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #ff007f, #00f0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .description {
+            color: #94a3b8;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        /* Services List */
+        .services-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .service-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 15px 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: all 0.3s;
+        }
+
+        .service-item:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.12);
+            transform: translateX(5px);
+        }
+
+        .service-icon {
+            font-size: 22px;
+            background: rgba(255, 255, 255, 0.05);
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            flex-shrink: 0;
+        }
+
+        .service-info h3 {
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .service-info p {
+            color: #64748b;
+            font-size: 12px;
+            margin: 0;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #ff007f, #7d00ff);
+            color: white;
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 10px 20px rgba(255, 0, 127, 0.25);
+            transition: all 0.3s;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255, 0, 127, 0.45);
+            background: linear-gradient(135deg, #7d00ff, #00f0ff);
+        }
+
+        .cta-button svg {
+            transition: transform 0.3s;
+        }
+
+        .cta-button:hover svg {
+            transform: translateX(4px);
+        }
+
+        /* Rocket QR Card */
+        .rocket-card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 32px;
+            padding: 40px 30px;
+            width: 380px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rocket-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 45px 90px rgba(125, 0, 255, 0.25);
+            border-color: rgba(125, 0, 255, 0.3);
+        }
+
+        .rocket-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            animation: rocketFloat 3.5s ease-in-out infinite;
+        }
+
+        @keyframes rocketFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .scan-badge {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 10px;
+            font-weight: 700;
+            color: #ff007f;
+            letter-spacing: 2px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 35px;
+            transition: all 0.3s;
+            z-index: 5;
+        }
+
+        .rocket-card:hover .scan-badge {
+            background: rgba(0, 255, 255, 0.1);
+            border-color: rgba(0, 255, 255, 0.3);
+            color: #00f0ff;
+            box-shadow: 0 0 12px rgba(0, 255, 255, 0.3);
+        }
+
+        .pulse-dot {
+            width: 7px;
+            height: 7px;
+            background-color: #ff007f;
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse 1.6s infinite;
+        }
+
+        .rocket-card:hover .pulse-dot {
+            background-color: #00f0ff;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(255, 0, 127, 0.7); }
+            70% { transform: scale(1.1); box-shadow: 0 0 0 8px rgba(255, 0, 127, 0); }
+            100% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(255, 0, 127, 0); }
+        }
+
+        /* Rocket Capsule Shape */
+        .rocket-capsule {
+            position: relative;
+            width: 230px;
+            height: 330px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 2;
+        }
+
+        .rocket-card:hover .rocket-capsule {
+            animation: rocketShake 0.08s infinite;
+        }
+
+        @keyframes rocketShake {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(-1px, 1px) rotate(0.4deg); }
+            50% { transform: translate(1px, -1px) rotate(-0.4deg); }
+            75% { transform: translate(-1px, -0.5px) rotate(0.2deg); }
+        }
+
+        /* Nose Cone */
+        .nose-cone {
+            width: 80px;
+            height: 60px;
+            background: linear-gradient(180deg, #1e293b, #334155);
+            border-radius: 120px 120px 0 0;
+            position: relative;
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            border-bottom: none;
+            z-index: 3;
+            transition: all 0.3s;
+        }
+
+        .rocket-card:hover .nose-cone {
+            background: linear-gradient(180deg, #ff007f, #334155);
+            border-color: rgba(255, 0, 127, 0.4);
+        }
+
+        .nose-tip {
+            width: 14px;
+            height: 14px;
+            background: #ff007f;
+            border-radius: 50%;
+            position: absolute;
+            top: -7px;
+            left: calc(50% - 7px);
+            box-shadow: 0 0 10px #ff007f;
+            transition: all 0.3s;
+        }
+
+        .rocket-card:hover .nose-tip {
+            background: #00f0ff;
+            box-shadow: 0 0 15px #00f0ff;
+        }
+
+        .led-light {
+            width: 6px;
+            height: 6px;
+            background: #00f0ff;
+            border-radius: 50%;
+            position: absolute;
+            bottom: 12px;
+            left: calc(50% - 3px);
+            animation: ledBlink 1s infinite alternate;
+            box-shadow: 0 0 8px #00f0ff;
+        }
+
+        @keyframes ledBlink {
+            0% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+
+        /* Rocket Body */
+        .rocket-body {
+            width: 160px;
+            height: 190px;
+            background: linear-gradient(to right, #1e293b, #334155, #1e293b);
+            border-radius: 20px 20px 10px 10px;
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+            transition: border-color 0.3s;
+        }
+
+        .rocket-card:hover .rocket-body {
+            border-color: rgba(255, 0, 127, 0.2);
+        }
+
+        /* Window / QR Box */
+        .window-rim {
+            width: 180px;
+            height: 180px;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border-radius: 28px;
+            padding: 6px;
+            position: absolute;
+            top: 5px;
+            left: calc(50% - 90px);
+            border: 2px solid #ff007f;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), inset 0 0 10px rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+            z-index: 4;
+        }
+
+        .rocket-card:hover .window-rim {
+            border-color: #00f0ff;
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.6), inset 0 0 15px rgba(255, 255, 255, 0.2);
+        }
+
+        .qr-window {
+            width: 100%;
+            height: 100%;
+            background: #ffffff;
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Wings Booster */
+        .wings-container {
+            position: absolute;
+            bottom: 30px;
+            width: 100%;
+            height: 100px;
+            z-index: 1;
+        }
+
+        .wing {
+            width: 50px;
+            height: 100px;
+            background: linear-gradient(135deg, #334155, #1e293b);
+            position: absolute;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s;
+        }
+
+        .wing-left {
+            left: -12px;
+            border-radius: 50px 0 0 30px;
+            clip-path: polygon(100% 0, 0 50%, 0 100%, 100% 80%);
+            transform-origin: right center;
+        }
+
+        .wing-right {
+            right: -12px;
+            border-radius: 0 50px 30px 0;
+            clip-path: polygon(0 0, 100% 50%, 100% 100%, 0 80%);
+            transform-origin: left center;
+        }
+
+        .rocket-card:hover .wing-left {
+            background: linear-gradient(135deg, #ff007f, #7d00ff);
+            box-shadow: -5px 10px 20px rgba(255, 0, 127, 0.4);
+            transform: rotateY(-15deg) translateX(-4px);
+        }
+
+        .rocket-card:hover .wing-right {
+            background: linear-gradient(135deg, #7d00ff, #00f0ff);
+            box-shadow: 5px 10px 20px rgba(0, 255, 255, 0.4);
+            transform: rotateY(15deg) translateX(4px);
+        }
+
+        /* Engine Thruster */
+        .thruster {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .thruster-nozzle {
+            width: 80px;
+            height: 25px;
+            background: linear-gradient(to right, #1e293b, #475569, #1e293b);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            clip-path: polygon(15% 0, 85% 0, 100% 100%, 0 100%);
+            margin-top: -2px;
+            position: relative;
+            z-index: 3;
+        }
+
+        /* Flame animation */
+        .flame-group {
+            position: absolute;
+            top: 20px;
+            width: 80px;
+            height: 100px;
+            pointer-events: none;
+            display: flex;
+            justify-content: center;
+        }
+
+        .fire-flame {
+            position: absolute;
+            bottom: 0;
+            border-radius: 50% 50% 20% 20% / 60% 60% 40% 40%;
+            filter: blur(3px);
+            transform-origin: top center;
+        }
+
+        .flame-1 {
+            width: 32px;
+            height: 70px;
+            background: linear-gradient(to bottom, #fff, #ffae00, #ff3c00);
+            animation: flameBurn 0.14s infinite alternate;
+            z-index: 2;
+        }
+
+        .flame-2 {
+            width: 20px;
+            height: 48px;
+            left: 12px;
+            background: linear-gradient(to bottom, #ffae00, #ff3c00, transparent);
+            animation: flameBurn 0.18s infinite alternate-reverse;
+            transform: rotate(10deg);
+            z-index: 1;
+        }
+
+        .flame-3 {
+            width: 20px;
+            height: 48px;
+            right: 12px;
+            background: linear-gradient(to bottom, #ffae00, #ff3c00, transparent);
+            animation: flameBurn 0.16s infinite alternate;
+            transform: rotate(-10deg);
+            z-index: 1;
+        }
+
+        @keyframes flameBurn {
+            0% { transform: scaleY(0.9) scaleX(0.95); }
+            100% { transform: scaleY(1.1) scaleX(1.05); }
+        }
+
+        /* Flame Hyperdrive Hover */
+        .rocket-card:hover .flame-1 {
+            height: 120px;
+            background: linear-gradient(to bottom, #fff 10%, #00ffff 40%, #7d00ff);
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.8), 0 0 50px rgba(125, 0, 255, 0.5);
+            filter: blur(1.5px);
+        }
+
+        .rocket-card:hover .flame-2 {
+            height: 75px;
+            background: linear-gradient(to bottom, #00ffff 20%, #7d00ff, transparent);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+        }
+
+        .rocket-card:hover .flame-3 {
+            height: 75px;
+            background: linear-gradient(to bottom, #00ffff 20%, #7d00ff, transparent);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+        }
+
+        /* Spark particles */
+        .spark-particle {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #ffae00;
+            border-radius: 50%;
+            filter: blur(1px);
+            opacity: 0;
+            animation: shootSpark 1s infinite linear;
+            z-index: 1;
+        }
+
+        .spark-1 { left: 24px; animation-delay: 0.1s; }
+        .spark-2 { left: 38px; animation-delay: 0.4s; }
+        .spark-3 { left: 52px; animation-delay: 0.7s; }
+        .spark-4 { left: 30px; animation-delay: 0.2s; animation-duration: 0.8s; }
+        .spark-5 { left: 46px; animation-delay: 0.5s; animation-duration: 1.2s; }
+
+        @keyframes shootSpark {
+            0% {
+                transform: translateY(20px) scale(1);
+                opacity: 1;
+                background: #ffae00;
+            }
+            100% {
+                transform: translateY(110px) scale(0.1);
+                opacity: 0;
+                background: #ff007f;
+            }
+        }
+
+        .rocket-card:hover .spark-particle {
+            animation-name: shootSparkHyper;
+            animation-duration: 0.5s;
+        }
+
+        @keyframes shootSparkHyper {
+            0% {
+                transform: translateY(20px) scale(1.4);
+                opacity: 1;
+                background: #00f0ff;
+            }
+            100% {
+                transform: translateY(180px) scale(0.1);
+                opacity: 0;
+                background: #7d00ff;
+            }
+        }
+
+        /* Rocket Footer Copy */
+        .rocket-footer-text {
+            text-align: center;
+            margin-top: 15px;
+            z-index: 5;
+            transition: transform 0.3s;
+        }
+
+        .rocket-card:hover .rocket-footer-text {
+            transform: translateY(2px);
+        }
+
+        .rocket-footer-text h3 {
+            color: white;
+            font-family: 'Outfit', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .rocket-footer-text p {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        /* Responsive Breakpoints */
+        @media(max-width: 920px) {
+            .main-container {
+                flex-direction: column-reverse;
+                gap: 40px;
+                padding: 40px 20px;
+            }
+
+            .info-card {
+                width: 100%;
+                max-width: 420px;
+                padding: 30px 25px;
+            }
+
+            .rocket-card {
+                width: 100%;
+                max-width: 420px;
+                padding: 35px 20px;
+            }
+
+            .main-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="stars"></div>
+
+    <main class="main-container">
+        <!-- Brand Info Card -->
+        <section class="info-card">
+            <header class="brand-header">
+                <div class="brand-logo-container">
+                    <span class="rocket-emoji">🚀</span>
+                    <span class="brand-name">KLYV</span>
+                </div>
+                <div class="brand-badge">Agencia de Marketing</div>
+            </header>
+
+            <div class="card-content">
+                <h1 class="main-title">Impulsamos tu marca al <span class="gradient-text">siguiente nivel</span></h1>
+
+                <p class="description">
+                    Desarrollamos estrategias digitales que conectan e impulsan tu marca en el mercado actual.
+                </p>
+
+                <ul class="services-list">
+                    <li class="service-item">
+                        <span class="service-icon">📊</span>
+                        <div class="service-info">
+                            <h3>SEO & Posicionamiento</h3>
+                            <p>Optimización para dominar búsquedas locales y globales.</p>
+                        </div>
+                    </li>
+                    <li class="service-item">
+                        <span class="service-icon">💡</span>
+                        <div class="service-info">
+                            <h3>Branding y Diseño</h3>
+                            <p>Identidades corporativas potentes y memorables.</p>
+                        </div>
+                    </li>
+                    <li class="service-item">
+                        <span class="service-icon">📱</span>
+                        <div class="service-info">
+                            <h3>Social Media Strategy</h3>
+                            <p>Contenido inteligente estructurado para crecer.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <footer class="card-footer">
+                <a class="cta-button" href="https://www.instagram.com/klyv.ec/" target="_blank">
+                    <span>Visítanos en Instagram</span>
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </a>
+            </footer>
+        </section>
+
+        <!-- Interactive Rocket QR Card -->
+        <section class="rocket-card">
+            <div class="rocket-wrapper">
+                <!-- Header Badge -->
+                <div class="scan-badge">
+                    <span class="pulse-dot"></span>
+                    ¡ESCANEAME!
+                </div>
+
+                <!-- Rocket Capsule Graphic -->
+                <div class="rocket-capsule">
+                    <!-- Wings -->
+                    <div class="wings-container">
+                        <div class="wing wing-left"></div>
+                        <div class="wing wing-right"></div>
+                    </div>
+
+                    <!-- Nose Cone -->
+                    <div class="nose-cone">
+                        <div class="nose-tip"></div>
+                        <div class="led-light"></div>
+                    </div>
+
+                    <!-- Body -->
+                    <div class="rocket-body">
+                        <!-- Custom Window Ring -->
+                        <div class="window-rim">
+                            <div class="qr-window">
+                                <div id="qrcode"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Thruster Engine -->
+                    <div class="thruster">
+                        <div class="thruster-nozzle"></div>
+                        <!-- Animated Flame -->
+                        <div class="flame-group">
+                            <div class="fire-flame flame-1"></div>
+                            <div class="fire-flame flame-2"></div>
+                            <div class="fire-flame flame-3"></div>
+
+                            <!-- Sparks particles -->
+                            <div class="spark-particle spark-1"></div>
+                            <div class="spark-particle spark-2"></div>
+                            <div class="spark-particle spark-3"></div>
+                            <div class="spark-particle spark-4"></div>
+                            <div class="spark-particle spark-5"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QR Caption -->
+                <div class="rocket-footer-text">
+                    <h3>¿Listo para el despegue?</h3>
+                    <p>Apunta tu cámara al código QR y conéctate con nosotros.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Script to Generate Styled QR Code -->
+    <script type="text/javascript" src="https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
+
+    <script>
+        const qrCode = new QRCodeStyling({
+            width: 168,
+            height: 168,
+            type: "svg",
+            data: "https://www.instagram.com/klyv.ec/",
+            image: `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="%23ffffff"/><path fill="%237d00ff" d="M12 2s4 4 4 9c0 2.2-1.8 4-4 4s-4-1.8-4-4c0-5 4-9 4-9zm0 11c.8 0 1.5-.7 1.5-1.5S12.8 10 12 10s-1.5.7-1.5 1.5.7 1.5 1.5 1.5zm-5 4.5c0-.8.7-1.5 1.5-1.5h7c.8 0 1.5.7 1.5 1.5V19H7v-2.5z"/></svg>`,
+            dotsOptions: {
+                type: "extra-rounded",
+                gradient: {
+                    type: "linear",
+                    rotation: 45,
+                    colorStops: [
+                        { offset: 0, color: "#7d00ff" },
+                        { offset: 1, color: "#00ffff" }
+                    ]
+                }
+            },
+            backgroundOptions: {
+                color: "#ffffff",
+            },
+            imageOptions: {
+                crossOrigin: "anonymous",
+                margin: 5,
+                imageSize: 0.35,
+                hideBackgroundDots: true
+            },
+            cornersSquareOptions: {
+                type: "extra-rounded",
+                color: "#7d00ff"
+            },
+            cornersDotOptions: {
+                type: "dot",
+                color: "#00ffff"
+            },
+            qrOptions: {
+                errorCorrectionLevel: "H"
+            }
+        });
+
+        qrCode.append(document.getElementById("qrcode"));
+    </script>
+</body>
+
+</html>
