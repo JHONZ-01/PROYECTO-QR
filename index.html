@@ -87,6 +87,11 @@
             border-color: rgba(24, 119, 242, 0.3);
         }
 
+        .link-card.smartpay:hover {
+            box-shadow: 0 30px 60px rgba(0, 200, 150, 0.2);
+            border-color: rgba(0, 200, 150, 0.3);
+        }
+
         .icon-circle {
             width: 70px;
             height: 70px;
@@ -103,6 +108,10 @@
 
         .facebook .icon-circle {
             background: #1877F2;
+        }
+
+        .smartpay .icon-circle {
+            background: linear-gradient(135deg, #00c896, #0078ff);
         }
 
         .link-card:hover .icon-circle {
@@ -142,7 +151,7 @@
 <body>
     <div class="container">
         <h1 class="brand">🚀 KLYV</h1>
-        <p class="subtitle">Elige una red social para ver nuestro QR</p>
+        <p class="subtitle">Elige una plataforma para ver nuestro QR</p>
 
         <div class="links">
             <a href="/instagram" class="link-card instagram">
@@ -163,6 +172,18 @@
                 </div>
                 <h2>Facebook</h2>
                 <p>Klyv Marketing</p>
+            </a>
+
+            <a href="/smartpay" class="link-card smartpay">
+                <div class="icon-circle">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                        <path d="M2 17l10 5 10-5" />
+                        <path d="M2 12l10 5 10-5" />
+                    </svg>
+                </div>
+                <h2>SmartPay</h2>
+                <p>smartpay.ec</p>
             </a>
         </div>
     </div>

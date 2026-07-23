@@ -1,7 +1,8 @@
 {
   "rewrites": [
     { "source": "/instagram", "destination": "/QRklyv.html" },
-    { "source": "/facebook", "destination": "/QRface.html" }
+    { "source": "/facebook", "destination": "/QRface.html" },
+    { "source": "/smartpay", "destination": "/QRsmartpay.html" }
   ],
   "headers": [
     {
