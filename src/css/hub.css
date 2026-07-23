@@ -1,0 +1,128 @@
+/* Hub — catálogo de marcas */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(125, 0, 255, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(0, 255, 255, 0.08) 0%, transparent 40%),
+        linear-gradient(135deg, #090514, #120b24);
+}
+
+.container {
+    text-align: center;
+    padding: 40px;
+}
+
+.brand {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 42px;
+    background: linear-gradient(135deg, #ffffff, var(--klyv-purple-soft));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: var(--color-text-muted);
+    font-size: 14px;
+    margin-bottom: 50px;
+}
+
+.links {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.link-card {
+    background: var(--color-surface);
+    backdrop-filter: blur(18px);
+    border: 1px solid var(--color-border);
+    border-radius: 28px;
+    padding: 40px 35px;
+    width: 260px;
+    text-decoration: none;
+    transition: all 0.35s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+.link-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255, 255, 255, 0.18);
+}
+
+.link-card.instagram:hover {
+    box-shadow: 0 30px 60px rgba(225, 48, 108, 0.2);
+    border-color: rgba(225, 48, 108, 0.3);
+}
+
+.link-card.facebook:hover {
+    box-shadow: 0 30px 60px rgba(24, 119, 242, 0.2);
+    border-color: rgba(24, 119, 242, 0.3);
+}
+
+.link-card.smartpay:hover {
+    box-shadow: 0 30px 60px var(--smartpay-glow);
+    border-color: rgba(255, 102, 0, 0.35);
+}
+
+.icon-circle {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: box-shadow 0.35s;
+}
+
+.instagram .icon-circle {
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+}
+
+.facebook .icon-circle {
+    background: var(--facebook-primary);
+}
+
+.smartpay .icon-circle {
+    background: linear-gradient(135deg, var(--smartpay-primary), var(--smartpay-primary-dark));
+}
+
+.link-card:hover .icon-circle {
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.15);
+}
+
+.link-card h2 {
+    color: var(--color-white);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.link-card p {
+    color: var(--color-text-subtle);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+    .links {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .link-card {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .brand {
+        font-size: 32px;
+    }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "smartpay",
+  "name": "SmartPay",
+  "route": "/smartpay",
+  "url": "https://smartpay.ec",
+  "layout": "credit-card",
+  "title": "SmartPay | Pagos Inteligentes",
+  "fonts": "outfit-poppins",
+  "css": "smartpay",
+  "hub": {
+    "order": 3,
+    "label": "SmartPay",
+    "subtitle": "smartpay.ec",
+    "className": "smartpay",
+    "icon": "layers"
+  },
+  "copy": {
+    "badge": "Pagos Inteligentes",
+    "headline": "Pagos digitales",
+    "headlineAccent": "simples y seguros",
+    "description": "SmartPay te permite gestionar pagos de forma rápida, segura y sin complicaciones. Escanea el código QR para conocer todas nuestras soluciones.",
+    "cta": "Visitar SmartPay",
+    "cardNetwork": "SMART",
+    "cardHolder": "SMARTPAY EC",
+    "scanLabel": "ESCANEAR QR",
+    "footerTitle": "Accede a SmartPay",
+    "footerSubtitle": "Apunta tu cámara al código QR",
+    "features": [
+      {
+        "icon": "⚡",
+        "title": "Pagos Instantáneos",
+        "text": "Transacciones en tiempo real, sin esperas."
+      },
+      {
+        "icon": "🔒",
+        "title": "Seguridad Avanzada",
+        "text": "Encriptación de extremo a extremo en cada operación."
+      },
+      {
+        "icon": "📱",
+        "title": "Desde Cualquier Dispositivo",
+        "text": "Plataforma optimizada para móvil y escritorio."
+      }
+    ]
+  },
+  "qr": {
+    "width": 170,
+    "height": 170,
+    "imageSize": 0.35,
+    "image": "data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"12\" fill=\"%23ffffff\"/><path fill=\"%23FF6600\" d=\"M12 2L2 7l10 5 10-5-10-5z\"/><path fill=\"%23E55A00\" d=\"M2 17l10 5 10-5\"/><path fill=\"%23FF8533\" d=\"M2 12l10 5 10-5\"/></svg>",
+    "dotsGradient": {
+      "type": "linear",
+      "rotation": 135,
+      "colorStops": [
+        { "offset": 0, "color": "#FF6600" },
+        { "offset": 1, "color": "#E55A00" }
+      ]
+    },
+    "cornerSquare": "#FF6600",
+    "cornerDot": "#E55A00"
+  }
+}

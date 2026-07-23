@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klyv | Agencia de Marketing Digital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/css/tokens.css">
+    <link rel="stylesheet" href="/src/css/base.css">
+    <link rel="stylesheet" href="/src/css/pages/instagram.css">
+</head>
+<body>
+    <div class="stars"></div>
+
+    <main class="main-container">
+        <section class="info-card">
+            <header class="brand-header">
+                <div class="brand-logo-container">
+                    <span class="rocket-emoji">🚀</span>
+                    <span class="brand-name">KLYV</span>
+                </div>
+                <div class="brand-badge">Agencia de Marketing</div>
+            </header>
+
+            <div class="card-content">
+                <h1 class="main-title">Impulsamos tu marca al <span class="gradient-text">siguiente nivel</span></h1>
+                <p class="description">Desarrollamos estrategias digitales que conectan e impulsan tu marca en el mercado actual.</p>
+                <ul class="services-list"><li class="service-item">
+        <span class="service-icon">📊</span>
+        <div class="service-info">
+          <h3>SEO &amp; Posicionamiento</h3>
+          <p>Optimización para dominar búsquedas locales y globales.</p>
+        </div>
+      </li>
+<li class="service-item">
+        <span class="service-icon">💡</span>
+        <div class="service-info">
+          <h3>Branding y Diseño</h3>
+          <p>Identidades corporativas potentes y memorables.</p>
+        </div>
+      </li>
+<li class="service-item">
+        <span class="service-icon">📱</span>
+        <div class="service-info">
+          <h3>Social Media Strategy</h3>
+          <p>Contenido inteligente estructurado para crecer.</p>
+        </div>
+      </li></ul>
+            </div>
+
+            <footer class="card-footer">
+                <a class="cta-button" href="https://www.instagram.com/klyv.ec/" target="_blank" rel="noopener noreferrer">
+                    <span>Visítanos en Instagram</span>
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </a>
+            </footer>
+        </section>
+
+        <section class="rocket-card">
+            <div class="rocket-wrapper">
+                <div class="scan-badge">
+                    <span class="pulse-dot"></span>
+                    ¡ESCANEAME!
+                </div>
+
+                <div class="rocket-capsule">
+                    <div class="wings-container">
+                        <div class="wing wing-left"></div>
+                        <div class="wing wing-right"></div>
+                    </div>
+                    <div class="nose-cone">
+                        <div class="nose-tip"></div>
+                        <div class="led-light"></div>
+                    </div>
+                    <div class="rocket-body">
+                        <div class="window-rim">
+                            <div class="qr-window">
+                                <div id="qrcode"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="thruster">
+                        <div class="thruster-nozzle"></div>
+                        <div class="flame-group">
+                            <div class="fire-flame flame-1"></div>
+                            <div class="fire-flame flame-2"></div>
+                            <div class="fire-flame flame-3"></div>
+                            <div class="spark-particle spark-1"></div>
+                            <div class="spark-particle spark-2"></div>
+                            <div class="spark-particle spark-3"></div>
+                            <div class="spark-particle spark-4"></div>
+                            <div class="spark-particle spark-5"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rocket-footer-text">
+                    <h3>¿Listo para el despegue?</h3>
+                    <p>Apunta tu cámara al código QR y conéctate con nosotros.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script type="module">
+  import config from "../brands/instagram.json";
+  import { bootBrand } from "../src/js/boot-brand.js";
+  bootBrand(config);
+</script>
+</body>
+</html>

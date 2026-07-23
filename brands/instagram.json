@@ -1,0 +1,61 @@
+{
+  "id": "instagram",
+  "name": "KLYV",
+  "route": "/instagram",
+  "url": "https://www.instagram.com/klyv.ec/",
+  "layout": "rocket",
+  "title": "Klyv | Agencia de Marketing Digital",
+  "fonts": "outfit-poppins",
+  "css": "instagram",
+  "hub": {
+    "order": 1,
+    "label": "Instagram",
+    "subtitle": "@klyv.ec",
+    "className": "instagram",
+    "icon": "instagram"
+  },
+  "copy": {
+    "emoji": "🚀",
+    "badge": "Agencia de Marketing",
+    "headline": "Impulsamos tu marca al",
+    "headlineAccent": "siguiente nivel",
+    "description": "Desarrollamos estrategias digitales que conectan e impulsan tu marca en el mercado actual.",
+    "cta": "Visítanos en Instagram",
+    "scanBadge": "¡ESCANEAME!",
+    "footerTitle": "¿Listo para el despegue?",
+    "footerSubtitle": "Apunta tu cámara al código QR y conéctate con nosotros.",
+    "features": [
+      {
+        "icon": "📊",
+        "title": "SEO & Posicionamiento",
+        "text": "Optimización para dominar búsquedas locales y globales."
+      },
+      {
+        "icon": "💡",
+        "title": "Branding y Diseño",
+        "text": "Identidades corporativas potentes y memorables."
+      },
+      {
+        "icon": "📱",
+        "title": "Social Media Strategy",
+        "text": "Contenido inteligente estructurado para crecer."
+      }
+    ]
+  },
+  "qr": {
+    "width": 168,
+    "height": 168,
+    "imageSize": 0.35,
+    "image": "data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"12\" fill=\"%23ffffff\"/><path fill=\"%237d00ff\" d=\"M12 2s4 4 4 9c0 2.2-1.8 4-4 4s-4-1.8-4-4c0-5 4-9 4-9zm0 11c.8 0 1.5-.7 1.5-1.5S12.8 10 12 10s-1.5.7-1.5 1.5.7 1.5 1.5 1.5zm-5 4.5c0-.8.7-1.5 1.5-1.5h7c.8 0 1.5.7 1.5 1.5V19H7v-2.5z\"/></svg>",
+    "dotsGradient": {
+      "type": "linear",
+      "rotation": 45,
+      "colorStops": [
+        { "offset": 0, "color": "#7d00ff" },
+        { "offset": 1, "color": "#00ffff" }
+      ]
+    },
+    "cornerSquare": "#7d00ff",
+    "cornerDot": "#00ffff"
+  }
+}

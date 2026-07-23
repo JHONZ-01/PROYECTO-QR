@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}}</title>
+    {{fonts}}
+    <link rel="stylesheet" href="/src/css/tokens.css">
+    <link rel="stylesheet" href="/src/css/base.css">
+    <link rel="stylesheet" href="/src/css/pages/{{css}}.css">
+</head>
+<body>
+    <div class="stars"></div>
+
+    <main class="main-container">
+        <section class="info-card">
+            <header class="brand-header">
+                <div class="brand-logo-container">
+                    <span class="rocket-emoji">{{emoji}}</span>
+                    <span class="brand-name">{{name}}</span>
+                </div>
+                <div class="brand-badge">{{badge}}</div>
+            </header>
+
+            <div class="card-content">
+                <h1 class="main-title">{{headline}} <span class="gradient-text">{{headlineAccent}}</span></h1>
+                <p class="description">{{description}}</p>
+                <ul class="services-list">{{features}}</ul>
+            </div>
+
+            <footer class="card-footer">
+                <a class="cta-button" href="{{url}}" target="_blank" rel="noopener noreferrer">
+                    <span>{{cta}}</span>
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </a>
+            </footer>
+        </section>
+
+        <section class="rocket-card">
+            <div class="rocket-wrapper">
+                <div class="scan-badge">
+                    <span class="pulse-dot"></span>
+                    {{scanBadge}}
+                </div>
+
+                <div class="rocket-capsule">
+                    <div class="wings-container">
+                        <div class="wing wing-left"></div>
+                        <div class="wing wing-right"></div>
+                    </div>
+                    <div class="nose-cone">
+                        <div class="nose-tip"></div>
+                        <div class="led-light"></div>
+                    </div>
+                    <div class="rocket-body">
+                        <div class="window-rim">
+                            <div class="qr-window">
+                                <div id="qrcode"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="thruster">
+                        <div class="thruster-nozzle"></div>
+                        <div class="flame-group">
+                            <div class="fire-flame flame-1"></div>
+                            <div class="fire-flame flame-2"></div>
+                            <div class="fire-flame flame-3"></div>
+                            <div class="spark-particle spark-1"></div>
+                            <div class="spark-particle spark-2"></div>
+                            <div class="spark-particle spark-3"></div>
+                            <div class="spark-particle spark-4"></div>
+                            <div class="spark-particle spark-5"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rocket-footer-text">
+                    <h3>{{footerTitle}}</h3>
+                    <p>{{footerSubtitle}}</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    {{bootScript}}
+</body>
+</html>

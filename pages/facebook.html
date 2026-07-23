@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Síguenos en Facebook</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/css/tokens.css">
+    <link rel="stylesheet" href="/src/css/base.css">
+    <link rel="stylesheet" href="/src/css/pages/facebook.css">
+</head>
+<body>
+    <div class="card">
+        <div class="logo">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" width="40" height="40" fill="white"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg>
+        </div>
+        <h1>Síguenos en Facebook</h1>
+        <p>Escanea el código QR y conoce todas nuestras novedades, promociones y contenido exclusivo.</p>
+        <div class="qr-box">
+            <div id="qrcode"></div>
+        </div>
+        <a class="btn" href="https://www.facebook.com/profile.php?id=61591741397622" target="_blank" rel="noopener noreferrer">Abrir Facebook</a>
+        <div class="footer">¡Gracias por formar parte de nuestra comunidad!</div>
+    </div>
+
+    <script type="module">
+  import config from "../brands/facebook.json";
+  import { bootBrand } from "../src/js/boot-brand.js";
+  bootBrand(config);
+</script>
+</body>
+</html>

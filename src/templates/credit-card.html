@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}}</title>
+    {{fonts}}
+    <link rel="stylesheet" href="/src/css/tokens.css">
+    <link rel="stylesheet" href="/src/css/base.css">
+    <link rel="stylesheet" href="/src/css/pages/{{css}}.css">
+</head>
+<body>
+    <div class="grid-bg"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <main class="main-container">
+        <section class="info-card">
+            <header class="brand-header">
+                <div class="brand-logo-container">
+                    <div class="brand-icon">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="white" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                            <path d="M2 17l10 5 10-5" />
+                            <path d="M2 12l10 5 10-5" />
+                        </svg>
+                    </div>
+                    <span class="brand-name">{{name}}</span>
+                </div>
+                <div class="brand-badge">{{badge}}</div>
+            </header>
+
+            <h1 class="main-title">{{headline}} <span class="gradient-text">{{headlineAccent}}</span></h1>
+            <p class="description">{{description}}</p>
+            <ul class="features-list">{{features}}</ul>
+
+            <a class="cta-button" href="{{url}}" target="_blank" rel="noopener noreferrer">
+                <span>{{cta}}</span>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+            </a>
+        </section>
+
+        <section class="qr-card-section">
+            <div class="credit-card">
+                <div class="card-shimmer"></div>
+                <div class="card-circuit"></div>
+                <div class="card-top">
+                    <div class="chip-container">
+                        <div class="chip"></div>
+                        <svg class="contactless-icon" viewBox="0 0 24 24" width="22" height="22" fill="none"
+                            stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                            <path d="M8.5 16.5a5 5 0 017 0" />
+                            <path d="M6 13.5a9 9 0 0112 0" />
+                            <path d="M3.5 10.5a13 13 0 0117 0" />
+                        </svg>
+                    </div>
+                    <div class="card-network">
+                        <div class="signal-bars">
+                            <div class="signal-bar"></div>
+                            <div class="signal-bar"></div>
+                            <div class="signal-bar"></div>
+                            <div class="signal-bar"></div>
+                        </div>
+                        <span class="card-network-text">{{cardNetwork}}</span>
+                    </div>
+                </div>
+
+                <div class="qr-display">
+                    <div class="scan-label">
+                        <span class="scan-label-dot"></span>
+                        <span class="scan-label-text">{{scanLabel}}</span>
+                    </div>
+                    <div class="qr-frame">
+                        <div class="scan-line"></div>
+                        <div class="qr-corner-bl"></div>
+                        <div class="qr-corner-br"></div>
+                        <div class="qr-inner">
+                            <div id="qrcode"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="magnetic-strip"></div>
+                <div class="card-bottom">
+                    <div class="card-holder">
+                        <span class="card-holder-label">TITULAR</span>
+                        <span class="card-holder-name">{{cardHolder}}</span>
+                    </div>
+                    <div class="card-valid">
+                        <span class="card-valid-label">VÁLIDO</span>
+                        <span class="card-valid-date">∞</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="qr-card-footer">
+                <h3>{{footerTitle}}</h3>
+                <p>{{footerSubtitle}}</p>
+            </div>
+        </section>
+    </main>
+
+    {{bootScript}}
+</body>
+</html>

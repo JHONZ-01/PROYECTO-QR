@@ -1,8 +1,19 @@
 {
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/instagram", "destination": "/QRklyv.html" },
-    { "source": "/facebook", "destination": "/QRface.html" },
-    { "source": "/smartpay", "destination": "/QRsmartpay.html" }
+    { "source": "/instagram", "destination": "/pages/instagram.html" },
+    { "source": "/facebook", "destination": "/pages/facebook.html" },
+    { "source": "/smartpay", "destination": "/pages/smartpay.html" }
+  ],
+  "redirects": [
+    { "source": "/QRklyv.html", "destination": "/instagram", "permanent": true },
+    { "source": "/QRface.html", "destination": "/facebook", "permanent": true },
+    { "source": "/QRsmartpay.html", "destination": "/smartpay", "permanent": true },
+    { "source": "/instagram.html", "destination": "/instagram", "permanent": true },
+    { "source": "/facebook.html", "destination": "/facebook", "permanent": true },
+    { "source": "/smartpay.html", "destination": "/smartpay", "permanent": true }
   ],
   "headers": [
     {
